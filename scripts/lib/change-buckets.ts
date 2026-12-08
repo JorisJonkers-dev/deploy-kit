@@ -41,6 +41,8 @@ const ROOT_DOCUMENTATION_FILES = new Set([
 const ROOT_TOOLING_FILES = new Set([
   "package.json",
   "package-lock.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
   "tsconfig.json",
   "tsconfig.build.json",
   "eslint.config.js",

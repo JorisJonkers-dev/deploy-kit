@@ -48,13 +48,14 @@
         'with':
           'token': '${{ secrets.PACKAGES_PROXY_TOKEN }}'
           'require-package-proxy': true
+      - 'uses': 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115' # v6.1.1
       - 'uses': 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' # v7.0.0
         'with':
           'node-version-file': '.nvmrc'
           'registry-url': 'https://npm.pkg.github.com'
           'scope': '@jorisjonkers-dev'
-          'cache': 'npm'
-      - 'run': 'npm ci --ignore-scripts'
+          'cache': 'pnpm'
+      - 'run': 'pnpm install --frozen-lockfile --ignore-scripts'
       # The package ships the built command, and no lifecycle hook builds it
       # (RULE-072): build it, then refuse to publish a pack without its bin.
       - 'name': 'Build the command'
