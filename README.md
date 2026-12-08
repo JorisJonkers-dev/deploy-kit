@@ -85,7 +85,7 @@ The parked co-testing work, and the push design delivery retired, are in
 
 ```bash
 nvm use             # Node 24.22.2, pinned in .nvmrc
-npm ci
+pnpm install --frozen-lockfile
 npm run verify      # lint, format, typecheck, ADR contract, tests + coverage
 ```
 

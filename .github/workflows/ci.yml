@@ -5,7 +5,7 @@
 # skipping a job whose `if:` did not match.
 #
 # Every job checks out and then runs .github/actions/setup (the pinned Node,
-# npm ci), runs with only `contents: read`, and carries a timeout. Checkout
+# pnpm install), runs with only `contents: read`, and carries a timeout. Checkout
 # sits in the job because a local action is read from the workspace: it cannot
 # do its own checkout. Every action
 # and reusable workflow here is pinned by commit SHA, with the tag it

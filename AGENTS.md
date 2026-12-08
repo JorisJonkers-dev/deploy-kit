@@ -50,7 +50,7 @@ every rule a tool enforces on it.
 
 ```bash
 nvm use             # the exact Node .nvmrc pins
-npm ci
+pnpm install --frozen-lockfile
 npm run verify       # lint, format, typecheck, every contract, tests + coverage
 ```
 
