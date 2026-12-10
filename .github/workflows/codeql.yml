@@ -56,7 +56,10 @@
 
       # The upload above records findings; this is what makes one fail the
       # pipeline. Every result counts, notes included, unless CodeQL itself
-      # marked it suppressed.
+      # marked it suppressed, or it is actions/unpinned-tag on
+      # JorisJonkers-dev/github-workflows at its major tag: that tag moves
+      # with every release of it on purpose (its VERSIONING.md), and every
+      # other action stays pinned to a commit.
       - 'name': 'Fail on any finding'
         'shell': 'bash'
         'run': |
@@ -64,6 +67,9 @@
           findings=$(jq -r '
             .runs[].results[]
             | select((.suppressions // []) | length == 0)
+            | select((.ruleId == "actions/unpinned-tag"
+                      and (.message.text | test("\u0027JorisJonkers-dev/github-workflows/[^\u0027]+\u0027 with ref \u0027v[0-9]+\u0027")))
+                     | not)
             | .locations[0].physicalLocation as $at
             | "\(.ruleId) \($at.artifactLocation.uri):\($at.region.startLine) \(.message.text)"
           ' sarif/*.sarif)
